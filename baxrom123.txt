@@ -1,0 +1,68 @@
+import math
+
+def kalkulyator():
+    print("=== UNIVERSAL KALKULYATOR ===")
+
+    while True:
+        print("""
+1. Qo‘shish (+)
+2. Ayirish (-)
+3. Ko‘paytirish (*)
+4. Bo‘lish (/)
+5. Daraja (x^y)
+6. Ildiz (√)
+7. Foiz (%)
+8. Sin, Cos, Tan
+0. Chiqish
+""")
+
+        tanlov = input("Tanlang: ")
+
+        if tanlov == "0":
+            print("Dastur tugadi.")
+            break
+
+        elif tanlov in ["1", "2", "3", "4", "5", "7"]:
+            a = float(input("1-son: "))
+            b = float(input("2-son: "))
+
+            if tanlov == "1":
+                print("Natija:", a + b)
+
+            elif tanlov == "2":
+                print("Natija:", a - b)
+
+            elif tanlov == "3":
+                print("Natija:", a * b)
+
+            elif tanlov == "4":
+                if b != 0:
+                    print("Natija:", a / b)
+                else:
+                    print("0 ga bo‘lish mumkin emas!")
+
+            elif tanlov == "5":
+                print("Natija:", a ** b)
+
+            elif tanlov == "7":
+                print("Natija:", (a / 100) * b)
+
+        elif tanlov == "6":
+            a = float(input("Son kiriting: "))
+            if a >= 0:
+                print("Natija:", math.sqrt(a))
+            else:
+                print("Manfiy sondan ildiz chiqarib bo‘lmaydi!")
+
+        elif tanlov == "8":
+            a = float(input("Gradus kiriting: "))
+            rad = math.radians(a)
+            print("Sin:", math.sin(rad))
+            print("Cos:", math.cos(rad))
+            print("Tan:", math.tan(rad))
+
+        else:
+            print("Noto‘g‘ri tanlov!")
+
+if __name__ == "__main__":
+    kalkulyator()
